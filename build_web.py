@@ -18,6 +18,10 @@ import book_data  # noqa: E402
 
 DAYS = book_data.DAYS
 
+# 홈 화면 하단 교재 링크 버튼의 주소. 크몽 승인 후 교체할 때는 이 값만 바꾸고 다시 빌드한다.
+BOOK_URL = "https://blog.naver.com/narcoticsh"
+BOOK_LABEL = "📖 인쇄용 77쪽 PDF 교재 보러 가기"
+
 PART_META = {
     1: {"title": "감정 · 태도 · 성격", "range": "Day 01–15"},
     2: {"title": "행동 · 상황 · 정도", "range": "Day 16–30"},
@@ -174,11 +178,19 @@ def main():
     with open(src_path, "r", encoding="utf-8") as f:
         html = f.read()
     assert "__DAYS_JSON__" in html and "__PARTS_JSON__" in html
-    html = html.replace("__DAYS_JSON__", days_json).replace("__PARTS_JSON__", parts_json)
+    assert html.count("__BOOK_URL__") == 1, html.count("__BOOK_URL__")
+    html = (html.replace("__DAYS_JSON__", days_json).replace("__PARTS_JSON__", parts_json)
+                .replace("__BOOK_URL__", BOOK_URL))
 
     assert "겨울방학" not in html
-    ext = re.findall(r'(?:src|href)\s*=\s*["\'](https?:)?//', html)
-    assert not ext, ext
+    assert "__BOOK_URL__" not in html
+    # 외부 링크/리소스는 홈 하단 교재 버튼(blog.naver.com) 하나만 허용한다.
+    ext = re.findall(r'(?:src|href)\s*=\s*["\']((?:https?:)?//[^"\']*)["\']', html)
+    bad = [u for u in ext if u != BOOK_URL]
+    assert not bad, bad
+    assert html.count(BOOK_URL) == 1, html.count(BOOK_URL)
+    assert BOOK_LABEL in html
+    assert ("href=\"' + BOOK_URL + '\" target=\"_blank\" rel=\"noopener\">" + BOOK_LABEL) in html
 
     out_path = os.path.join(HERE, "index.html")
     with open(out_path, "w", encoding="utf-8") as f:

@@ -307,6 +307,22 @@ button:focus-visible{ outline:3px solid var(--mint-deep); outline-offset:2px; }
 }
 .btn-reset .ic{ width:15px; height:15px; }
 .btn-reset:active{ transform:scale(.97); }
+.home-book{ margin-top:16px; }
+.btn-book{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; max-width:420px; min-height:52px; margin:0 auto; padding:0 16px;
+  border-radius:16px; border:1.5px solid var(--mint);
+  background:var(--mint-soft); color:var(--ink);
+  font-weight:800; font-size:15.5px; letter-spacing:-.01em; text-align:center;
+  text-decoration:none; word-break:keep-all;
+  transition:transform .12s ease;
+}
+.btn-book:active{ transform:scale(.97); }
+.btn-book:focus-visible{ outline:3px solid var(--mint-deep); outline-offset:2px; }
+.home-book-sub{
+  text-align:center; font-size:11.5px; font-weight:600; color:var(--sub);
+  margin-top:7px; letter-spacing:.01em;
+}
 
 /* ---------- Day 화면 ---------- */
 .day-head{ display:flex; align-items:center; gap:8px; }
@@ -745,6 +761,7 @@ button:focus-visible{ outline:3px solid var(--mint-deep); outline-offset:2px; }
 
   const DAYS = __DAYS_JSON__;
   const PARTS = __PARTS_JSON__;
+  const BOOK_URL = '__BOOK_URL__';   // 인쇄용 77쪽 PDF 교재 링크 (크몽 승인 후 교체 가능)
   const TOTAL = 60;
   const CIRCLED = ['①','②','③','④','⑤'];
 
@@ -939,6 +956,10 @@ button:focus-visible{ outline:3px solid var(--mint-deep); outline-offset:2px; }
       todayHtml +
       wrongCtaHtml() +
       '<div class="parts">' + partsHtml + '</div>' +
+      '<div class="home-book">' +
+        '<a class="btn-book" id="book-link" href="' + BOOK_URL + '" target="_blank" rel="noopener">📖 인쇄용 77쪽 PDF 교재 보러 가기</a>' +
+        '<p class="home-book-sub">종이로 풀고 싶을 때 눌러 보세요 · 새 창에서 열려요</p>' +
+      '</div>' +
       '<div class="home-reset">' +
         '<button class="btn-reset" data-act="reset-all">' + icon('refresh') + ' 처음부터 다시 풀기</button>' +
       '</div>' +
